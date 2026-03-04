@@ -1,0 +1,37 @@
+<!--
+/** Pagina despre proiect
+* @author Sultzer Roxana-Maria
+* @version 8 Ianuarie 2025
+*/
+-->
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::content})}">
+<body>
+<div th:fragment="content">
+
+    <div class="panel">
+        <h2 style="margin-top:0">Despre proiect</h2>
+
+        <p class="p">
+            „Biblioteca mea” este o aplicație web simpla, gândită ca un jurnal de lectură digital.
+            În loc să țin liste în notițe sau poze, adaug cărțile aici și analizez ce am citit,
+            ce este în desfășurare și ce urmează.
+        </p>
+
+        <p class="p">
+            Pentru fiecare carte pot salva informații utile (titlu, autor, gen, an, limba),
+            pot încarca o copertă, pot seta status (de exemplu disponibilă / împrumutată),
+            iar pentru fiecare lectură pot selecta stadiul (necitită / în desfășurare / citită) și progresul în procente.
+        </p>
+
+        <p class="p">
+            Aplicația include validări pe formular (pentru a evita date introduse greșit), persistența în baza de date H2,
+            precum și o pagina de statistici cu indicatori și mini-grafice pentru o imagine de ansamblu.
+        </p>
+
+    </div>
+
+</div>
+</body>
+</html>

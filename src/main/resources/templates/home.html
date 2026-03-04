@@ -1,0 +1,50 @@
+<!--
+/** Pagina acasa
+* @author Sultzer Roxana-Maria
+* @version 8 Ianuarie 2026
+*/
+-->
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::content})}">
+<body>
+<div th:fragment="content">
+
+    <div class="hero">
+        <div class="panel">
+
+            <h1 class="h1">Biblioteca personală</h1>
+            <p class="p">
+                Aceasta este biblioteca mea virtuală, unde pot ține evidența cărților:
+                ce am citit, ce citesc și ce urmează.
+            </p>
+            <p class="p">
+                Uneori cumperi o carte și uiți complet de ea. Alteori începi trei în același timp
+                și nu mai știi unde ai ramas. Tocmai de aceea am creat „Biblioteca mea”:
+                ca să păstrez ordinea în lecturi, fără foi, notițe împrăștiate sau liste în telefon.
+            </p>
+
+            <div class="row">
+                <a class="btn btn-primary" th:href="@{/carti}">Vezi cărțile</a>
+                <a class="btn" th:href="@{/carti/adauga}">Adaugă o carte</a>
+                <a class="btn" th:href="@{/about}">Despre proiect</a>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="stats-section">
+                <h3 class="stats-title">Sunt înregistrate:</h3>
+                <div class="stats-container">
+                    <span class="stats-number" th:text="${nrCarti}">0</span>
+                    <span class="stats-label"
+                          th:text="${nrCarti == 1} ? 'carte' : 'cărți'">carti</span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

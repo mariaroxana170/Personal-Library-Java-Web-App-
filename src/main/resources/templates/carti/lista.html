@@ -1,0 +1,105 @@
+<!--
+/** Pagina lista carti
+* @author Sultzer Roxana-Maria
+* @version 8 Ianuarie 2026
+*/
+-->
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::body})}">
+<body>
+
+<h1 class="page-title">Carțile mele</h1>
+
+<div class="actions">
+    <a class="btn" th:href="@{/carti/adauga}">+ Adaugă carte</a>
+    <a class="btn-secondary" th:href="@{/carti/statistici}">Statistici</a>
+</div>
+<div class="panel" style="margin-bottom: 14px;">
+    <form method="get" th:action="@{/carti}" class="form-grid" style="grid-template-columns: 2fr 1fr auto; gap: 10px;">
+        <div class="field">
+            <label for="q">Cautare</label>
+            <input id="q" name="q" type="text" th:value="${q}" placeholder="titlu sau autor...">
+        </div>
+
+        <div class="field">
+            <label for="sort">Sortare</label>
+            <select id="sort" name="sort">
+                <option value="titlu_asc" th:selected="${sort == 'titlu_asc'}">Titlu (A-Z)</option>
+                <option value="titlu_desc" th:selected="${sort == 'titlu_desc'}">Titlu (Z-A)</option>
+                <option value="an_desc" th:selected="${sort == 'an_desc'}">An (nou -> vechi)</option>
+                <option value="an_asc" th:selected="${sort == 'an_asc'}">An (vechi -> nou)</option>
+                <option value="rating_desc" th:selected="${sort == 'rating_desc'}">Rating (mare -> mic)</option>
+                <option value="rating_asc" th:selected="${sort == 'rating_asc'}">Rating (mic -> mare)</option>
+            </select>
+        </div>
+
+        <div class="field" style="align-self: end;">
+            <button class="btn" type="submit">Aplică</button>
+        </div>
+    </form>
+
+    <div style="margin-top: 8px;">
+        <a class="btn-secondary" th:href="@{/carti}">Resetează</a>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="card" th:each="c : ${carti}">
+        <div class="card-img">
+            <img th:if="${c.numePoza != null}"
+                 th:src="@{/uploads/{p}(p=${c.numePoza})}"
+                 alt="poza carte">
+            <div th:if="${c.numePoza == null}" class="no-img">
+                Fara poza
+            </div>
+        </div>
+
+        <div class="card-body">
+            <h3 th:text="${c.titlu}">Titlu</h3>
+            <p class="muted">
+                <span th:text="${c.autor}">Autor</span> •
+                <span th:text="${c.gen}">Gen</span>
+                <span th:if="${c.limba != null and !#strings.isEmpty(c.limba)}">
+                    • <span th:text="${c.limba}">Limba</span>
+                </span>
+            </p>
+
+            <div class="chips">
+                <span class="chip" th:text="'An: ' + ${c.anAparitie}">An</span>
+                <span class="chip" th:text="'Rating: ' + ${c.rating}">Rating</span>
+                <span class="chip" th:text="${c.status}">Status</span>
+                <span class="chip" th:text="${c.stadiuLectura}">Stadiu</span>
+
+                <span class="chip" th:if="${c.procentCitit != null}"
+                      th:text="'Progres: ' + ${c.procentCitit} + '%'">Progres</span>
+
+                <span class="chip" th:if="${c.procentCitit != null and c.procentCitit >= 25 and c.procentCitit < 50}">
+    Doar la început
+</span>
+                <span class="chip" th:if="${c.procentCitit != null and c.procentCitit >= 50 and c.procentCitit < 75}">
+    La jumatate
+</span>
+                <span class="chip" th:if="${c.procentCitit != null and c.procentCitit >= 75 and c.procentCitit < 100}">
+    Aproape finalizata
+</span>
+                <span class="chip" th:if="${c.procentCitit != null and c.procentCitit == 100}">
+    Finalizata
+</span>
+
+            </div>
+
+            <div class="card-actions">
+                <a class="btn-secondary" th:href="@{/carti/edit/{id}(id=${c.id})}">Editeaza</a>
+
+                <form th:action="@{/carti/delete/{id}(id=${c.id})}" method="post"
+                      onsubmit="return confirm('Sigur ștergi cartea?');">
+                    <button class="btn-danger" type="submit">Șterge</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!--
+/** Pagina statistici
+* @author Sultzer Roxana-Maria
+* @version 8 Ianuarie 2025
+*/
+-->
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::content})}">
+<body>
+
+<div th:fragment="content">
+    <h1 class="page-title">Statistici</h1>
+
+    <div class="panel">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-label">Total carti</div>
+                <div class="stat-value" th:text="${stats.totalCarti}">0</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-label">Rating mediu</div>
+                <div class="stat-value" th:text="${#numbers.formatDecimal(stats.ratingMediu, 1, 2)}">0</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-label">Progres mediu</div>
+                <div class="stat-value" th:text="${#numbers.formatDecimal(stats.procentMediu, 1, 0)} + '%'">0%</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-label">Timp calcul</div>
+                <div class="stat-value" th:text="${stats.timpCalculMs} + ' ms'">0 ms</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Carți</h2>
+
+        <div class="bars">
+            <div class="bar-row" th:each="e : ${stats.nrPeStatus}">
+                <div class="bar-name" th:text="${e.key}">STATUS</div>
+
+                <div class="bar-track">
+                    <div class="bar-fill"
+                         th:style="|width:${stats.maxPeStatus == 0 ? 0 : (e.value * 100 / stats.maxPeStatus)}%|">
+                    </div>
+                </div>
+
+                <div class="bar-value" th:text="${e.value}">0</div>
+            </div>
+        </div>
+
+        <div class="bars">
+            <div class="bar-row" th:each="e : ${stats.nrPeStadiu}">
+                <div class="bar-name" th:text="${e.key}">STADIU</div>
+
+                <div class="bar-track">
+                    <div class="bar-fill"
+                         th:style="|width:${stats.maxPeStadiu == 0 ? 0 : (e.value * 100 / stats.maxPeStadiu)}%|">
+                    </div>
+                </div>
+
+                <div class="bar-value" th:text="${e.value}">0</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Recorduri</h2>
+
+        <div class="records">
+            <div class="record" th:if="${stats.carteRatingMax != null}">
+                <b>Rating maxim:</b>
+                <span th:text="${stats.carteRatingMax.titlu}">Titlu</span>
+                (<span th:text="${stats.carteRatingMax.rating}">0</span>)
+            </div>
+
+            <div class="record" th:if="${stats.carteCeaMaiVeche != null}">
+                <b>Cea mai veche:</b>
+                <span th:text="${stats.carteCeaMaiVeche.titlu}">Titlu</span>
+                (<span th:text="${stats.carteCeaMaiVeche.anAparitie}">0</span>)
+            </div>
+
+            <div class="record" th:if="${stats.carteCeaMaiNoua != null}">
+                <b>Cea mai noua:</b>
+                <span th:text="${stats.carteCeaMaiNoua.titlu}">Titlu</span>
+                (<span th:text="${stats.carteCeaMaiNoua.anAparitie}">0</span>)
+            </div>
+        </div>
+
+        <div class="actions" style="margin-top:16px;">
+            <a class="btn-secondary" th:href="@{/carti}">Înapoi la listă</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

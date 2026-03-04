@@ -1,0 +1,52 @@
+<!--
+/** Pagina layout (continutul comun al tuturor paginilor)
+* @author Sultzer Roxana-Maria
+* @version 8 Ianuarie 2026
+*/
+-->
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(content)">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titluPagina} ?: 'Biblioteca personala'">Biblioteca personala</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a href="/" class="brand">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+                    <line x1="16" y1="8" x2="2" y2="22"></line>
+                    <line x1="17.5" y1="15" x2="9" y2="15"></line>
+                </svg>
+            </div>
+            <span class="brand-title">Biblioteca mea</span>
+        </a>
+
+        <nav class="nav">
+            <a th:href="@{/}">Acasă</a>
+            <a th:href="@{/carti}">Carți</a>
+            <a th:href="@{/about}">Despre</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div th:replace="${content}"></div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <small>Sultzer Roxana-Maria 332AB</small>
+    </div>
+</footer>
+
+</body>
+</html>
